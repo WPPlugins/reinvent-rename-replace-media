@@ -1,0 +1,264 @@
+[
+  {
+    "id": "tabs_main",
+    "name": "Rename & Replace Media",
+    "description": "All screens of Rename & Replace Media.",
+    "path": [
+      "tabs_main"
+    ]
+  },
+  {
+    "id": "tab_home",
+    "name": "Home",
+    "description": "How many file names could be better for SEO, your last change, redirects and upload naming.",
+    "path": [
+      "tabs_main",
+      "tab_home"
+    ]
+  },
+  {
+    "id": "names_overview",
+    "name": "File Names Overview",
+    "description": "How many files have names that don't help SEO, and where to fix them.",
+    "path": [
+      "tabs_main",
+      "tab_home",
+      "names_overview"
+    ]
+  },
+  {
+    "id": "find_bad_names",
+    "name": "Find Bad File Names",
+    "description": "Find files with names that don't help SEO, like IMG_1234 or screenshots, and get suggested names.",
+    "path": [
+      "tabs_main",
+      "tab_home",
+      "find_bad_names"
+    ]
+  },
+  {
+    "id": "history_card",
+    "name": "Last Change",
+    "description": "Your last rename or replacement, with an Undo button.",
+    "path": [
+      "tabs_main",
+      "tab_home",
+      "history_card"
+    ]
+  },
+  {
+    "id": "redirects_card",
+    "name": "Old Links Redirect",
+    "description": "How many old file URLs redirect to the new names, and whether redirects are on.",
+    "path": [
+      "tabs_main",
+      "tab_home",
+      "redirects_card"
+    ]
+  },
+  {
+    "id": "upload_naming_card",
+    "name": "Upload Naming Summary",
+    "description": "How new uploads are named right now.",
+    "path": [
+      "tabs_main",
+      "tab_home",
+      "upload_naming_card"
+    ]
+  },
+  {
+    "id": "locked_card",
+    "name": "Locked Files",
+    "description": "Files you locked so a rename never changes them.",
+    "path": [
+      "tabs_main",
+      "tab_home",
+      "locked_card"
+    ]
+  },
+  {
+    "id": "tab_rename",
+    "name": "Rename",
+    "description": "Give files clear, SEO-friendly names one by one or many at once. Links on your site are updated.",
+    "path": [
+      "tabs_main",
+      "tab_rename"
+    ]
+  },
+  {
+    "id": "rename_list",
+    "name": "Rename Files",
+    "description": "See files with names that don't help SEO, edit the suggested name and rename. Lock files you never want renamed.",
+    "path": [
+      "tabs_main",
+      "tab_rename",
+      "rename_list"
+    ]
+  },
+  {
+    "id": "tab_replace",
+    "name": "Replace",
+    "description": "Upload a new version of a file and keep the same ID, and the same URL if you want.",
+    "path": [
+      "tabs_main",
+      "tab_replace"
+    ]
+  },
+  {
+    "id": "pick_file",
+    "name": "Pick a File to Replace",
+    "description": "Search your Media Library and choose the image or file you want to swap for a new version.",
+    "path": [
+      "tabs_main",
+      "tab_replace",
+      "pick_file"
+    ]
+  },
+  {
+    "id": "replace_file",
+    "name": "Replace a File",
+    "description": "Upload a new version of a file. Keep the same URL, or use the new file's name and update links everywhere.",
+    "path": [
+      "tabs_main",
+      "tab_replace",
+      "replace_file"
+    ]
+  },
+  {
+    "id": "tab_history",
+    "name": "History",
+    "description": "Every rename and replacement, how many links were updated, and Undo.",
+    "path": [
+      "tabs_main",
+      "tab_history"
+    ]
+  },
+  {
+    "id": "history_list",
+    "name": "History of Changes",
+    "description": "Every rename and replacement with the old and new name and how many links were updated. Undo any of them.",
+    "path": [
+      "tabs_main",
+      "tab_history",
+      "history_list"
+    ]
+  },
+  {
+    "id": "tab_settings",
+    "name": "Settings",
+    "description": "Upload naming, name length, link updates and redirects from old file URLs.",
+    "path": [
+      "tabs_main",
+      "tab_settings"
+    ]
+  },
+  {
+    "id": "upload_naming",
+    "name": "Upload Naming",
+    "description": "Clean up the names of new uploads automatically: lowercase, no accents or spaces, or name them after the post.",
+    "path": [
+      "tabs_main",
+      "tab_settings",
+      "upload_naming"
+    ]
+  },
+  {
+    "id": "file_names",
+    "name": "File Name Length",
+    "description": "The longest a new file name can be, in characters before the extension.",
+    "path": [
+      "tabs_main",
+      "tab_settings",
+      "file_names"
+    ]
+  },
+  {
+    "id": "when_renaming",
+    "name": "When Renaming",
+    "description": "Update links in posts, page builders and settings when a file is renamed, and set the title from the new name.",
+    "path": [
+      "tabs_main",
+      "tab_settings",
+      "when_renaming"
+    ]
+  },
+  {
+    "id": "redirects",
+    "name": "Redirect Old URLs",
+    "description": "Old links keep working: visitors, Google Images and old emails asking for an old file name are sent to the new one.",
+    "path": [
+      "tabs_main",
+      "tab_settings",
+      "redirects"
+    ]
+  },
+  {
+    "id": "uninstall",
+    "name": "When Deleting the Plugin",
+    "description": "Remove the history, redirects and settings when the plugin is deleted. Renamed files keep their new names.",
+    "path": [
+      "tabs_main",
+      "tab_settings",
+      "uninstall"
+    ]
+  },
+  {
+    "id": "tab_advanced",
+    "name": "Advanced",
+    "description": "Error log, settings backup, clear history, privacy and support.",
+    "path": [
+      "tabs_main",
+      "tab_advanced"
+    ]
+  },
+  {
+    "id": "privacy_data",
+    "name": "Privacy and Data",
+    "description": "What stays on your server and what is sent to Reinvent WP.",
+    "path": [
+      "tabs_main",
+      "tab_advanced",
+      "privacy_data"
+    ]
+  },
+  {
+    "id": "support",
+    "name": "Support",
+    "description": "Get help with a file that won't rename or a link that broke, or request a feature.",
+    "path": [
+      "tabs_main",
+      "tab_advanced",
+      "support"
+    ]
+  },
+  {
+    "id": "backup_restore",
+    "name": "Backup and Restore Settings",
+    "description": "Download your settings as a file, restore them on another site, or reset to defaults.",
+    "path": [
+      "tabs_main",
+      "tab_advanced",
+      "backup_restore"
+    ]
+  },
+  {
+    "id": "reset_data",
+    "name": "Clear History",
+    "description": "Delete the history of renames and replacements, their undo data and the redirects from old file URLs. Files stay renamed.",
+    "path": [
+      "tabs_main",
+      "tab_advanced",
+      "reset_data"
+    ]
+  },
+  {
+    "id": "error_log",
+    "name": "Error Log",
+    "description": "Errors from jobs, the admin page and the server, to help you or our support fix problems.",
+    "path": [
+      "tabs_main",
+      "tab_advanced",
+      "error_log"
+    ]
+  }
+]
