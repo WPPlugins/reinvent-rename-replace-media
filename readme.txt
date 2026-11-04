@@ -4,8 +4,8 @@ Tags: rename images, replace image, rename media, image seo, media library
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
-Version: 1.0.2
+Stable tag: 1.0.3
+Version: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,12 +54,13 @@ Tip: keep a recent backup, like with any tool that changes files.
 
 Rename & Replace Media works on your server. Your files are never uploaded anywhere. The plugin connects to one external service, operated by us:
 
-**Reinvent WP Services** (services.reinventwp.com), used for four things:
+**Reinvent WP Services** (services.reinventwp.com), used for five things:
 
 1. Settings search. When you type in the settings search box on the plugin's admin page, it sends the text you typed, the plugin name and the plugin version to find matching settings. Nothing is sent until you type a search.
 2. Error reports. They are sent only after you click "I Agree" on the privacy notice in the plugin's admin page. When the admin page hits an error, it sends the error message, the admin page URL (which includes your site address), your browser's user agent and the plugin version, so we can fix the problem. Before you agree, errors are only saved in the plugin's own error log on your site.
 3. The list of Reinvent WP apps on the **Reinvent WP → Dashboard** page. When an administrator opens that page, your site downloads the current list at most once a day and keeps a copy. Nothing about your site or you is sent.
 4. The assistant (the **Describe a problem with your site** field) on the **Reinvent WP → Dashboard** page and on this plugin's page. When you send a question, it is sent with any screenshots or text files you attach to it (of a file, only its newest part, with emails, IP addresses, passwords and keys hidden by your browser first), the last few messages of the conversation and the list of Reinvent WP plugins on your site (whether each is active, inactive or not installed, and its version), so the answer can point to the right plugin and setting. Nothing is stored; the conversation stays in your browser tab. If you send feedback from the assistant's form, your email, site address and message go to the Reinvent WP team, like the feedback form.
+5. Site report. To improve the plugin and help us debug when you report an error, the plugin's admin page sends your site address, the admin email, the plugin version and the plugin's settings (no passwords or keys) when the page loads and when you save the settings.
 
 Reinvent WP Services: [Terms of use](https://reinventwp.com/terms-and-conditions), [Privacy policy](https://reinventwp.com/privacy).
 
@@ -103,6 +104,9 @@ No. WordPress uses the GUID as a permanent ID, so it stays as it is.
 4. Undo a rename or replace from History; old URLs keep redirecting to the new names.
 
 == Changelog ==
+
+= 1.0.3 =
+* The admin page now sends a short site report (site address, admin email, plugin version and settings) to help us improve the plugin and debug reported errors. See External services in the readme.
 
 = 1.0.2 =
 * New: describe a problem with your site on the Reinvent WP → Dashboard page or on this plugin's page, and the assistant suggests the Reinvent WP app that fixes it.

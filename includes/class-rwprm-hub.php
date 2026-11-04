@@ -165,7 +165,7 @@ class Rwprm_Hub {
 			$app( 'reinvent-rename-replace-media', 'Rename & Replace Media', __( 'Give images SEO-friendly names and swap files without breaking links, with undo.', 'reinvent-rename-replace-media' ), __( 'Media', 'reinvent-rename-replace-media' ), 'upload.php?page=rwprm-rename', true, self::SITE_URL . '/rename-replace-media' ),
 			$app( 'reinvent-database-cleaner', 'Database Cleaner', __( 'Clean up and speed up your database, see which plugin left what behind, and undo anything.', 'reinvent-rename-replace-media' ), __( 'Performance', 'reinvent-rename-replace-media' ), 'tools.php?page=rwpdc-cleaner', false, self::SITE_URL . '/database-cleaner' ),
 			$app( 'reinvent-lightbox', 'Lightbox', __( 'Open images and galleries in a fast lightbox with photo details, slideshow, zoom and shareable links.', 'reinvent-rename-replace-media' ), __( 'Media', 'reinvent-rename-replace-media' ), 'admin.php?page=rwplb-settings', false, self::SITE_URL . '/lightbox' ),
-			$app( 'reinvent-watermark', 'Watermark', __( 'Add a text or logo watermark to your images on upload or in bulk, and remove it any time.', 'reinvent-rename-replace-media' ), __( 'Media', 'reinvent-rename-replace-media' ), 'upload.php?page=rwpwm-watermark', false, self::SITE_URL . '/watermark' ),
+			$app( 'reinvent-watermark', 'Watermark', __( 'Add a text or logo watermark to your images on upload or in bulk, and remove it any time.', 'reinvent-rename-replace-media' ), __( 'Media', 'reinvent-rename-replace-media' ), 'upload.php?page=rwpwm-watermark', true, self::SITE_URL . '/watermark' ),
 		);
 	}
 

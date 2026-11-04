@@ -1,3 +1,4 @@
+import { sendConfigReport } from "@lib/configReport";
 import { initQuality } from "@lib/quality";
 import { devLog } from "@lib/log";
 import { createContext, useEffect, useState } from "react";
@@ -60,6 +61,7 @@ export const PluginProvider = ({ children, onReport }: PluginProviderProps) => {
       setPluginConfig(merged);
       setAuthenticated(true);
       setPlan("free");
+      sendConfigReport(merged);
       setReport(null);
     } catch (error: any) {
       devLog.error(error);
@@ -113,6 +115,7 @@ export const PluginProvider = ({ children, onReport }: PluginProviderProps) => {
       setInitialPluginConfig(saved);
       setPluginConfig((prev) => (onlyKeys ? { ...prev, ...payload } : saved));
       setReport(null);
+      sendConfigReport(saved);
       return true;
     } catch (error: any) {
       devLog.error(error);

@@ -148,6 +148,12 @@ export interface ErrorReport {
   location?: string;
 
   /**
+   * The product's WordPress.org slug, so the error lands in that product's tab of Reinvent WP Errors Log.
+   * Example: `"natural-text-to-speech"`.
+   */
+  product?: string;
+
+  /**
    * Plugin identifier, typically including name and version.
    * Example: `"reinvent-rename-replace-media v1.0.0 JS Admin"`.
    */
@@ -219,6 +225,7 @@ export const reportClientError = async (errors: ErrorReport) => {
     queueExecution(
       async () => {
         const payload: ErrorReport = {
+          product: PLUGIN_SLUG,
           plugin: `${PLUGIN_SLUG} ${PLUGIN_VERSION} JS Admin`,
           location: window.location.href,
           ua,

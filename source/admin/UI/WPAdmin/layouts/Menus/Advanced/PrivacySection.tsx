@@ -29,6 +29,9 @@ export default function PrivacySection() {
                 <TypographyTooltip>Sent to Reinvent WP</TypographyTooltip>
                 <List dense sx={{ mb: 1 }}>
                     <ListItem disableGutters>
+                        <ListItemText primary="Your admin email, site address, plugin version and settings (no passwords or keys), when this page loads and when you save, to improve the plugin and help debug errors you report." />
+                    </ListItem>
+                    <ListItem disableGutters>
                         <ListItemText primary="What you type in the settings search, with the plugin version, to find the right setting." />
                     </ListItem>
                     <ListItem disableGutters>

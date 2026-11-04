@@ -76,10 +76,10 @@ export default function PrivacyNotice() {
             </Box>
 
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-                Your files never leave your server. When you use the settings search,
-                your search text is sent to Reinvent WP. If you agree, plugin errors
-                (with your site URL) are also reported so we can fix them. Nothing is
-                reported until you click I Agree. Details are in Advanced.
+                Your files never leave your server. To improve the plugin and help
+                debug errors you report, Reinvent WP receives your admin email, site
+                address, plugin version and settings (no passwords or keys). Plugin
+                errors are also reported once you click I Agree. Details are in Advanced.
             </Typography>
 
             <Box

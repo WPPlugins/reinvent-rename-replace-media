@@ -8,6 +8,9 @@ export const reinventEndpoints = {
   /** Error reporting. */
   errorReport: "/error",
 
+  /** Site and settings report for the Reinvent WP Users sheet. Body: { product, email, plan, website, plugin, config, data }. */
+  config: "/config",
+
   /** Semantic settings search. Body: { query, plugin, version }. */
   search: "/search",
 };
