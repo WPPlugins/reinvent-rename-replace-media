@@ -4,8 +4,8 @@ Tags: rename images, replace image, rename media, image seo, media library
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
-Version: 1.0.3
+Stable tag: 1.0.4
+Version: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,9 @@ No. WordPress uses the GUID as a permanent ID, so it stays as it is.
 4. Undo a rename or replace from History; old URLs keep redirecting to the new names.
 
 == Changelog ==
+
+= 1.0.4 =
+* Fixed: the "Rename" and "Replace file" links in the Media Library (and in the attachment details) opened the Home tab instead of that file's Rename or Replace screen.
 
 = 1.0.3 =
 * The admin page now sends a short site report (site address, admin email, plugin version and settings) to help us improve the plugin and debug reported errors. See External services in the readme.

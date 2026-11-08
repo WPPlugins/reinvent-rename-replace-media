@@ -41,10 +41,12 @@ class Rwprm_Media_Library {
 	 * @return string
 	 */
 	public static function url( $tab, $id ) {
+		// add_query_arg() doesn't encode values and esc_url() strips a raw ">", which turned
+		// the path into "tabs_maintab_replace" and opened the Home tab instead.
 		return add_query_arg(
 			array(
 				'page'      => RWPRM_MENU_SLUG,
-				'path'      => 'tabs_main>' . $tab,
+				'path'      => rawurlencode( 'tabs_main>' . $tab ),
 				'id'        => (int) $id,
 				'highlight' => 0,
 			),
