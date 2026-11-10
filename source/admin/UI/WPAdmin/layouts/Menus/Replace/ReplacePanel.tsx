@@ -147,7 +147,8 @@ export default function ReplacePanel({ target, onReplaced }: { target: ReplaceTa
                     }
                 >
                     <strong>{result.res.message || "File replaced."}</strong>
-                    <Box component="span" sx={{ display: "block", wordBreak: "break-all" }}>
+                    {/* Long file names may break anywhere; the words around them ("8 files made.") must not. */}
+                    <Box component="span" sx={{ display: "block", overflowWrap: "anywhere" }}>
                         {result.mode === "keep_name" || result.res.from === result.res.to
                             ? `Same name and URL: ${result.res.to}.`
                             : `${result.res.from} → ${result.res.to}.`}
