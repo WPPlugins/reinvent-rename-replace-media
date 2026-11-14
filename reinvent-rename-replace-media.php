@@ -3,7 +3,7 @@
  * Plugin Name:       Reinvent Rename & Replace Media
  * Plugin URI:        https://wordpress.org/plugins/reinvent-rename-replace-media
  * Description:       Give images SEO-friendly file names and replace files without breaking links. Updates every link (page builders included), keeps old URLs working with redirects, and every change can be undone.
- * Version:           1.0.5
+ * Version:           1.0.6
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Reinvent WP
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RWPRM_VERSION', '1.0.5' );
+define( 'RWPRM_VERSION', '1.0.6' );
 define( 'RWPRM_FILE', __FILE__ );
 define( 'RWPRM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RWPRM_URL', plugin_dir_url( __FILE__ ) );
