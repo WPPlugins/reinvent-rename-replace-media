@@ -6,6 +6,7 @@ import type { APIReport } from "@/hooks/PluginContext";
 import { PluginProvider } from "@/hooks/PluginContext";
 import { JobProvider } from "@/hooks/JobContext";
 import usePlugin from "@/hooks/usePlugin";
+import useAssistantTools from "./assistant/useAssistantTools";
 import PrivacyNotice from "./components/PrivacyNotice";
 import Header from "./layouts/Header";
 import MainTabs from "./layouts/MainTabs";
@@ -38,6 +39,8 @@ export default function App() {
  */
 function AdminRoot() {
   const { initialized, authenticated, report } = usePlugin();
+  // While this page is open the Reinvent WP Assistant can read and change its settings (with the admin's approval).
+  useAssistantTools(initialized && authenticated);
 
   if (!initialized) {
     return (

@@ -4,8 +4,8 @@ Tags: rename images, replace image, rename media, image seo, media library
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
-Version: 1.0.6
+Stable tag: 1.0.7
+Version: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,9 @@ No. WordPress uses the GUID as a permanent ID, so it stays as it is.
 4. Undo a rename or replace from History; old URLs keep redirecting to the new names.
 
 == Changelog ==
+
+= 1.0.7 =
+* The Reinvent WP Assistant can now read and change Rename & Replace Media settings for you (you approve every change) and explain problems from the error log: on the plugin's page, and on every admin page when AI Agent is active.
 
 = 1.0.6 =
 * The Reinvent WP → Dashboard page is new: the plugins every site needs first, the rest of our plugins by category, and your installed apps.

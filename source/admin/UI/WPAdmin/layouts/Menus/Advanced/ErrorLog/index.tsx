@@ -31,6 +31,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useSnackbar } from "notistack";
 import type { ErrorLogItem } from "./ErrorLogRow";
 import ErrorLogRow, { getSourceFromPlugin } from "./ErrorLogRow";
+import { type ErrorLogSummaryItem, summarizeErrors } from "./errorSummary";
 import SearchTextField from "@/UI/WPAdmin/components/SearchTextField";
 import IconButtonTooltip from "@/UI/WPAdmin/components/IconButtonTooltip";
 import SearchIcon from "@mui/icons-material/Search";
@@ -44,36 +45,6 @@ const FILTER_MAP = {
 
 type FilterType = "All" | "Admin" | "Public";
 type ViewType = "Summary" | "Table";
-
-interface ErrorLogSummaryItem {
-    count: number;
-    latestLog: ErrorLogItem;
-    messagePattern: string;
-    normalizedMessage: string;
-    plugins: string[];
-}
-
-function normalizeMessageForGrouping(message = "") {
-    return message
-        .toLowerCase()
-        .replace(/\d+(\.\d+)?/g, "")
-        .replace(/[^a-z\s]+/gi, " ")
-        .replace(/\s+/g, " ")
-        .trim() || "empty message";
-}
-
-function formatMessagePattern(message = "") {
-    return message
-        .replace(/\d+(\.\d+)?/g, "{number}")
-        .replace(/\s+/g, " ")
-        .trim() || "Empty message";
-}
-
-function uniqueValues<T>(values: T[]) {
-    return Array.from(
-        new Set(values.filter((value) => value !== null && value !== undefined)),
-    );
-}
 
 const ErrorLog: React.FC = () => {
     const [logs, setLogs] = useState<ErrorLogItem[]>([]);
@@ -145,35 +116,7 @@ const ErrorLog: React.FC = () => {
         return matchesSearch && matchesSource;
     });
 
-    const summaryLogs = useMemo<ErrorLogSummaryItem[]>(() => {
-        const grouped = new Map<string, ErrorLogItem[]>();
-
-        filteredLogs.forEach((log) => {
-            const key = normalizeMessageForGrouping(log.message);
-            grouped.set(key, [...(grouped.get(key) ?? []), log]);
-        });
-
-        return Array.from(grouped.entries())
-            .map(([normalizedMessage, items]) => {
-                const sortedItems = [...items].sort(
-                    (a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0),
-                );
-                const latestLog = sortedItems[0];
-
-                return {
-                    count: items.length,
-                    latestLog,
-                    messagePattern: formatMessagePattern(latestLog.message),
-                    normalizedMessage,
-                    plugins: uniqueValues(items.map((item) => item.plugin)),
-                };
-            })
-            .sort(
-                (a, b) =>
-                    b.count - a.count ||
-                    (b.latestLog.timestamp ?? 0) - (a.latestLog.timestamp ?? 0),
-            );
-    }, [filteredLogs]);
+    const summaryLogs = useMemo<ErrorLogSummaryItem[]>(() => summarizeErrors(filteredLogs), [filteredLogs]);
 
     // Total count of filtered errors
     const totalFilteredErrors = filteredLogs.length;

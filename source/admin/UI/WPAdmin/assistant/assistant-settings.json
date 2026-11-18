@@ -1,0 +1,57 @@
+{
+  "_about": "Settings the Reinvent WP Assistant may read and change: the admin page tools (assistantSettings.ts) and, copied by scripts/build.sh, the plugin's WordPress abilities (includes/class-rwprm-abilities.php). Anything not listed is never sent and can't be changed by the assistant. \"about\" is what the setting does, \"default\" its value on a new install, \"option_info\" what each option means.",
+  "settings": [
+    {
+      "key": "upload_naming",
+      "label": "Upload naming",
+      "where": "Settings › Upload Naming",
+      "type": "choice",
+      "options": [
+        "clean",
+        "post_title",
+        "keep"
+      ],
+      "about": "What happens to the file name when something new is uploaded. Files already in the Media Library are not changed.",
+      "default": "clean",
+      "option_info": {
+        "clean": "Clean up the name (recommended): lowercase, no accents, hyphens instead of spaces. \"My Photo Été.JPG\" becomes \"my-photo-ete.jpg\".",
+        "post_title": "Name it after the post the file is uploaded to (\"Summer in Bali\" becomes \"summer-in-bali.jpg\"); files uploaded outside a post are cleaned up instead.",
+        "keep": "Keep the name the file had on the computer."
+      }
+    },
+    {
+      "key": "max_length",
+      "label": "Longest file name (characters)",
+      "where": "Settings › File Name Length (Advanced mode)",
+      "type": "number",
+      "min": 20,
+      "max": 200,
+      "about": "The longest a new file name can be, in characters before the extension. Longer names are shortened. Short, clear names work best for search engines.",
+      "default": "80"
+    },
+    {
+      "key": "update_references",
+      "label": "Update links on my site",
+      "where": "Settings › When Renaming",
+      "type": "boolean",
+      "about": "When a file is renamed, find the old file name in posts, pages, page builders (Elementor, Divi, ACF…), widgets and settings, and change it to the new one. Recommended: without it, pages keep the old name and rely on the redirect.",
+      "default": "on"
+    },
+    {
+      "key": "update_title",
+      "label": "Use the new name as the title",
+      "where": "Settings › When Renaming",
+      "type": "boolean",
+      "about": "After a rename, the file's title in the Media Library becomes the new name, with spaces instead of hyphens.",
+      "default": "off"
+    },
+    {
+      "key": "redirect_old_urls",
+      "label": "Old links keep working",
+      "where": "Settings › Redirects",
+      "type": "boolean",
+      "about": "When someone asks for a file by its old name (other websites, emails, Google Images), send them to the new name with a permanent 301 redirect, which also tells Google about the change.",
+      "default": "on"
+    }
+  ]
+}
