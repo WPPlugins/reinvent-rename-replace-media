@@ -88,6 +88,52 @@ class Rwprm_Renamer {
 	}
 
 	/**
+	 * Old → new paths (relative to uploads) for a planned rename, and the text that finds the rows mentioning the file.
+	 *
+	 * @param array                $set Rwprm_Files::collect() result.
+	 * @param array<string,string> $map Old file name => new file name.
+	 * @return array{pairs:array<string,string>,files:array,needle:string}
+	 */
+	private static function paths( $set, $map ) {
+		$prefix = '' === $set['rel_dir'] ? '' : $set['rel_dir'] . '/';
+		$pairs  = array();
+		$files  = array();
+		foreach ( $map as $from => $to ) {
+			$pairs[ $prefix . $from ] = $prefix . $to;
+			$files[]                  = array( $prefix . $from, $prefix . $to );
+		}
+		return array(
+			'pairs'  => $pairs,
+			'files'  => $files,
+			'needle' => $prefix . $set['stem'],
+		);
+	}
+
+	/**
+	 * The links a rename would update, without changing anything.
+	 *
+	 * @param int    $id   Attachment ID.
+	 * @param string $name Wanted name (no extension).
+	 * @return array{updated:int,skipped:int,places:array<string,int[]>}|WP_Error Rows that would change (kind => IDs).
+	 */
+	public static function preview_references( $id, $name ) {
+		if ( self::is_locked( $id ) ) {
+			return new WP_Error( 'locked', __( 'This item is locked. Unlock it to rename it.', 'reinvent-rename-replace-media' ) );
+		}
+		$res = self::resolve( $id, $name );
+		if ( is_wp_error( $res ) ) {
+			return $res;
+		}
+		$paths = self::paths( $res['set'], Rwprm_Files::plan( $res['set'], $res['stem'] ) );
+		$refs  = Rwprm_References::replace( $paths['pairs'], $paths['needle'], true );
+		return array(
+			'updated' => (int) $refs['updated'],
+			'skipped' => (int) $refs['skipped'],
+			'places'  => isset( $refs['places'] ) ? $refs['places'] : array(),
+		);
+	}
+
+	/**
 	 * Rename an attachment and everything that points to it.
 	 *
 	 * @param int    $id    Attachment ID.
@@ -121,19 +167,14 @@ class Rwprm_Renamer {
 			clean_post_cache( $id );
 		}
 
-		$prefix = '' === $set['rel_dir'] ? '' : $set['rel_dir'] . '/';
-		$pairs  = array();
-		$files  = array();
-		foreach ( $map as $from => $to ) {
-			$pairs[ $prefix . $from ] = $prefix . $to;
-			$files[]                  = array( $prefix . $from, $prefix . $to );
-		}
-		$refs = array(
+		$paths = self::paths( $set, $map );
+		$files = $paths['files'];
+		$refs  = array(
 			'updated' => 0,
 			'skipped' => 0,
 		);
 		if ( Rwprm_Settings::get( 'update_references' ) ) {
-			$refs = Rwprm_References::replace( $pairs, $prefix . $set['stem'] );
+			$refs = Rwprm_References::replace( $paths['pairs'], $paths['needle'] );
 		}
 
 		$old_rel    = $old['attached_file'];

@@ -100,11 +100,15 @@ class Rwprm_References {
 	/**
 	 * Replace pairs of relative paths everywhere.
 	 *
-	 * @param array<string,string> $pairs  Old relative path => new relative path.
-	 * @param string               $needle Common prefix to find candidate rows, e.g. "2024/05/beach".
-	 * @return array{updated:int,skipped:int}
+	 * With $dry_run nothing is written: the counts are what a real run would update and skip, and `places`
+	 * lists the rows (kind => IDs) that would change, for previews.
+	 *
+	 * @param array<string,string> $pairs   Old relative path => new relative path.
+	 * @param string               $needle  Common prefix to find candidate rows, e.g. "2024/05/beach".
+	 * @param bool                 $dry_run Only count, change nothing.
+	 * @return array{updated:int,skipped:int,places?:array<string,int[]>}
 	 */
-	public static function replace( $pairs, $needle ) {
+	public static function replace( $pairs, $needle, $dry_run = false ) {
 		global $wpdb;
 		$out   = array(
 			'updated' => 0,
@@ -157,6 +161,11 @@ class Rwprm_References {
 					if ( $new === $row['val'] ) {
 						continue;
 					}
+					if ( $dry_run ) {
+						++$out['updated'];
+						$touched[ $place['kind'] ][] = $last;
+						continue;
+					}
 					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Targeted update of one row found above.
 					$wpdb->update( $place['table'], array( $place['col'] => $new ), array( $place['id'] => $last ) );
 					++$out['updated'];
@@ -165,6 +174,10 @@ class Rwprm_References {
 			} while ( 200 === $found );
 		}
 
+		if ( $dry_run ) {
+			$out['places'] = $touched;
+			return $out;
+		}
 		self::flush_caches( $touched );
 		return $out;
 	}
